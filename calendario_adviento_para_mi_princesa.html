@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24172d">
+<title>Para la princesa que hace mis días felices ❤️</title>
+<style>
+:root{--night:#21172b;--wine:#6d2947;--rose:#e9a9b8;--cream:#fff5eb;--gold:#e8c887}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#75445e 0%,#38233f 46%,#171321 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:37px 37px}
+main{width:min(920px,92%);margin:auto;padding:48px 0 64px;position:relative}
+header{text-align:center;margin-bottom:34px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(36px,7vw,64px);font-weight:normal;margin:14px 0 8px}
+.subtitle{color:#f0cbd5;font-size:17px;line-height:1.6;margin:0 auto;max-width:540px}
+.rule{width:90px;height:1px;background:var(--gold);margin:24px auto}
+.countdown-note{text-align:center;color:#e9cbd4;font:12px Arial,sans-serif;letter-spacing:.12em;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;perspective:900px}
+.day{min-height:132px;border:1px solid #d8b77f;background:linear-gradient(145deg,#8b4d61 0%,#542d4b 58%,#38223f 100%);border-radius:18px;color:var(--cream);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:transform .25s,filter .25s,box-shadow .25s;box-shadow:0 10px 24px #100b1766,inset 0 0 0 4px #ffffff0b,inset 0 0 0 6px #e8c88724}
+.day:before{content:"";position:absolute;inset:8px;border:1px solid #f4d9a866;border-radius:12px;pointer-events:none;z-index:-1}
+.day:after{content:"";position:absolute;width:44px;height:160%;top:-30%;left:calc(50% - 22px);background:linear-gradient(90deg,#f5d99a22,#f7dca055,#f5d99a22);transform:rotate(28deg);pointer-events:none;z-index:-1}
+.day:not(:disabled):hover{transform:translateY(-5px) scale(1.025);filter:brightness(1.16);box-shadow:0 15px 30px #100b1788,0 0 22px #e8c88744}
+.day:disabled{cursor:not-allowed;filter:saturate(.82)}
+.day .num{font-size:36px;line-height:1;color:#fff2d8;text-shadow:0 2px 12px #1a0c1d88;position:relative}.day .num:before,.day .num:after{content:'✦';position:absolute;color:#f3d99d;font-size:10px;top:2px;opacity:.85}.day .num:before{right:calc(100% + 12px)}.day .num:after{left:calc(100% + 12px)}
+.day .small{font:9px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#f6dfd9}
+.day .lock{position:absolute;top:13px;right:14px;font:12px Arial;opacity:.9}
+.day.special{background:radial-gradient(circle at 50% 0%,#d98b9e 0%,#9b4765 45%,#552640 100%);border:1px solid #f5d89b;box-shadow:0 10px 28px #100b1766,0 0 0 2px #e8c88733,inset 0 0 0 4px #ffffff12}
+.day.special:before{border:1px solid #ffe7b8aa}
+.day.special .num{color:#fff0bd;font-size:40px}
+.day.special .small{color:#fff0d4}
+.day.prize{background:radial-gradient(circle at 50% 0%,#a99ad5 0%,#66528d 48%,#302443 100%);border:1px solid #e1d3ff;box-shadow:0 10px 28px #100b1766,0 0 0 2px #c8b6ef33,inset 0 0 0 4px #ffffff12}
+.day.prize:before{border:1px solid #eee4ffaa}
+.day.prize .num{color:#f1e9ff;font-size:40px}
+.day.prize .small{color:#f1e9ff}
+.day:disabled .lock{opacity:.78}
+@media(max-width:520px){.day{min-height:112px;border-radius:15px}.day:before{inset:6px}.day .num{font-size:31px}.day.special .num,.day.prize .num{font-size:35px}}
+.hint{text-align:center;color:#d8bdca;font:12px Arial,sans-serif;margin:22px 0 0;line-height:1.6}
+footer{text-align:center;margin-top:42px;color:#d9b9c5;font-size:14px}
+footer span{color:#f0b4c5}
+.overlay{position:fixed;inset:0;background:#100b17dd;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.overlay.show{display:flex}
+.letter{width:min(610px,100%);max-height:88vh;overflow:auto;background:linear-gradient(160deg,#fff8f0,#f5e4df);color:#492b3c;border-radius:18px;padding:clamp(24px,6vw,48px);box-shadow:0 20px 80px #0009;position:relative}
+.letter .date{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9c6177}
+.letter h2{font-size:clamp(28px,6vw,40px);font-weight:normal;margin:12px 0 20px;color:#713b55}
+.letter p{font-size:17px;line-height:1.85;margin:0 0 16px}
+.signature{font-style:italic;color:#8c4b66;margin-top:24px!important}
+.close{border:1px solid #9c6177;background:transparent;color:#713b55;padding:10px 20px;border-radius:30px;font:12px Arial,sans-serif;letter-spacing:.1em;cursor:pointer;margin-top:10px}
+.heart{color:#b64e70}
+@media(min-width:650px){.grid{grid-template-columns:repeat(6,1fr);gap:15px}.day{min-height:138px}}
+@media(max-width:360px){.grid{gap:8px}.day{min-height:102px}.day .num{font-size:29px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Una sorpresa para ti</div>
+  <h1>Para la princesa que hace mis días felices</h1>
+  <p class="subtitle">24 días, 24 cartas escritas con todo mi cariño.<br>Una pequeña forma de recordarte lo especial que eres para mí.</p>
+  <div class="rule"></div>
+  <div class="countdown-note">HECHO CON MUCHO CARIÑO · DICIEMBRE 2026</div>
+</header>
+<section class="grid" id="calendar" aria-label="Calendario de adviento">
+<button class="day" data-day="1" disabled aria-label="Día 1, bloqueado"><span class="lock">🔒</span><span class="num">01</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="2" disabled aria-label="Día 2, bloqueado"><span class="lock">🔒</span><span class="num">02</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="3" disabled aria-label="Día 3, bloqueado"><span class="lock">🔒</span><span class="num">03</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="4" disabled aria-label="Día 4, bloqueado"><span class="lock">🔒</span><span class="num">04</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="5" disabled aria-label="Día 5, bloqueado"><span class="lock">🔒</span><span class="num">05</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="6" disabled aria-label="Día 6, bloqueado"><span class="lock">🔒</span><span class="num">06</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="7" disabled aria-label="Día 7, bloqueado"><span class="lock">🔒</span><span class="num">07</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="8" disabled aria-label="Día 8, bloqueado"><span class="lock">🔒</span><span class="num">08</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="9" disabled aria-label="Día 9, bloqueado"><span class="lock">🔒</span><span class="num">09</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="10" disabled aria-label="Día 10, bloqueado"><span class="lock">🔒</span><span class="num">10</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="11" disabled aria-label="Día 11, bloqueado"><span class="lock">🔒</span><span class="num">11</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="12" disabled aria-label="Día 12, bloqueado"><span class="lock">🔒</span><span class="num">12</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="13" disabled aria-label="Día 13, bloqueado"><span class="lock">🔒</span><span class="num">13</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="14" disabled aria-label="Día 14, bloqueado"><span class="lock">🔒</span><span class="num">14</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="15" disabled aria-label="Día 15, bloqueado"><span class="lock">🔒</span><span class="num">15</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="16" disabled aria-label="Día 16, bloqueado"><span class="lock">🔒</span><span class="num">16</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="17" disabled aria-label="Día 17, bloqueado"><span class="lock">🔒</span><span class="num">17</span><span class="small">Sorpresa</span></button>
+<button class="day special" data-day="18" disabled aria-label="Día 18, bloqueado"><span class="lock">🔒</span><span class="num">18</span><span class="small">Nuestro día</span></button>
+<button class="day prize" data-day="19" disabled aria-label="Día 19, bloqueado"><span class="lock">🔒</span><span class="num">19</span><span class="small">Premio</span></button>
+<button class="day" data-day="20" disabled aria-label="Día 20, bloqueado"><span class="lock">🔒</span><span class="num">20</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="21" disabled aria-label="Día 21, bloqueado"><span class="lock">🔒</span><span class="num">21</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="22" disabled aria-label="Día 22, bloqueado"><span class="lock">🔒</span><span class="num">22</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="23" disabled aria-label="Día 23, bloqueado"><span class="lock">🔒</span><span class="num">23</span><span class="small">Sorpresa</span></button>
+<button class="day" data-day="24" disabled aria-label="Día 24, bloqueado"><span class="lock">🔒</span><span class="num">24</span><span class="small">Sorpresa</span></button>
+</section>
+<p class="hint">Las puertas se desbloquean únicamente en su fecha. Ten paciencia, las sorpresas no se adelantan. ♡</p>
+<footer>Con todo mi amor, para mi princesa <span>♥</span></footer>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+ <article class="letter">
+  <div class="date" id="letterDate"></div>
+  <h2 id="letterTitle"></h2>
+  <div id="letterBody"></div>
+  <button class="close" id="close">CERRAR ♥</button>
+ </article>
+</div>
+<script>
+const letters = {
+1:["Para empezar este diciembre","Mi princesa, quería que este calendario comenzara recordándote algo: desde que llegaste a mi vida, hay muchas cosas que se sienten más bonitas. Me encanta saber que existes, que puedo hablar contigo y que tengo la suerte de compartir momentos a tu lado. Ojalá cada una de estas puertitas te haga sentir un poquito de todo el amor que te tengo. Si pudiera, hoy te daría un abrazo larguísimo y un beso en la frente para recordarte lo mucho que te quiero."],
+2:["La casualidad más bonita","A veces pienso en lo bonito que fue coincidir contigo. Entre tantas personas, tantas historias y tantos caminos, la vida me permitió encontrarte. Y qué suerte la mía, porque ahora tengo a alguien cuya sonrisa puede mejorarme el día con solo verla. No sé si te lo digo lo suficiente, pero me encanta tenerte en mi vida. Eres una de mis casualidades favoritas y espero que nunca dudes de lo especial que eres para mí."],
+3:["Tu sonrisa favorita","Hay algo en tu sonrisa que no sé explicar, pero que podría mirar una y mil veces sin cansarme. Me gusta cuando te ríes, cuando haces alguna ocurrencia y cuando se te ilumina la carita por algo que te hace feliz. Ojalá yo pueda ser motivo de muchas de esas sonrisas. Y si algún día se te olvida lo preciosa que eres, quiero estar ahí para recordártelo, incluso en esos días en los que tú no te sientas así."],
+4:["Quiero todos tus días","No quiero estar contigo solamente cuando todo sea bonito y sencillo. También quiero acompañarte cuando estés cansada, cuando tengas un día difícil o cuando no tengas ganas de hablar demasiado. Quiero conocer cada versión de ti y quererte en todas ellas. No necesitas fingir estar bien conmigo, mi amor. Puedes ser tú, con tus alegrías, tus miedos, tus ocurrencias y tus silencios. Para mí, cada parte de ti merece cariño."],
+5:["Gracias por existir","Gracias por cada mensajito, por cada llamada, por cada abrazo y por cada instante que me regalas. Tal vez algunos detalles te parezcan pequeños, pero yo los guardo con muchísimo cariño. Me haces feliz de maneras que quizá ni imaginas. Gracias por permitirme conocerte, por dejarme acercarme a tu corazón y por hacerme sentir que hay personas que llegan a la vida para volverla un poquito más especial. Qué bonito es quererte."],
+6:["Mi lugar favorito","Si me preguntaran dónde quisiera estar ahora mismo, probablemente respondería que a tu lado. No importa demasiado qué estemos haciendo: podemos estar caminando, viendo una película, hablando de cualquier tontería o simplemente abrazados. Lo que hace especial el momento es compartirlo contigo. Me gusta tu compañía, tu voz y esa paz tan bonita que siento cuando estoy cerca de ti. Ojalá pudiera detener algunos instantes para quedarme un ratito más contigo."],
+7:["Lo preciosa que eres","Quisiera que pudieras mirarte por un momento con mis ojos. Verías a una niña preciosa, con una sonrisa que enamora y una forma de ser que la hace única. Pero también verías mucho más que eso: verías tu corazón, tu fuerza, tus detalles y todas esas cosas bonitas que te hacen ser quien eres. No quiero que pienses que tienes que cambiar algo para merecer amor. Así, exactamente como eres, me encantas, princesa."],
+8:["Un abrazo que no termine","Hoy quisiera tenerte cerquita, rodearte con mis brazos y abrazarte sin mirar el reloj. Quisiera acariciarte el cabello, darte un besito y decirte bajito que todo va a estar bien. Hay abrazos que se sienten como llegar a casa, y los tuyos son de mis favoritos. Mientras llega el próximo, te mando uno enorme, de esos que llevan escondidos todos los besos y todo el cariño que no caben en un mensaje."],
+9:["No quiero correr, quiero quedarme","No necesito que todo sea perfecto ni que tengamos resuelta la vida. Me basta con que sigamos conociéndonos, aprendiendo el uno del otro y cuidando esto tan bonito que tenemos. Quiero disfrutar cada etapa, cada salida y cada conversación. Quiero que lo nuestro crezca con paciencia, confianza y cariño verdadero. No se trata de llegar rápido a algún lugar, sino de que cada paso que demos sea uno que los dos queramos dar, tomados de la mano."],
+10:["Mi notificación favorita","No te imaginas lo bonito que es ver tu nombre aparecer en mi pantalla. A veces basta un mensaje tuyo para cambiarme el humor y hacer que el día se sienta menos pesado. Me encanta saber de ti, preguntarte cómo estás y contarte cualquier cosa que me pase. Si alguna vez tardo en responder, no significa que no esté pensando en ti. Hay un rinconcito de mis pensamientos que siempre tiene tu nombre, mi niña."],
+11:["También en tus días difíciles","Mi amor, quiero que recuerdes que no tienes que estar feliz todo el tiempo para que yo quiera estar contigo. Si un día te sientes triste, insegura o simplemente agotada, no tienes que esconderlo. Quiero escucharte, acompañarte y darte todo el cariño que pueda. No puedo prometer que tendré una solución para cada problema, pero sí puedo prometerte que voy a intentar comprenderte. Mereces ternura en los días buenos y, especialmente, en los que cuestan."],
+12:["Todas las historias que nos esperan","Me emociona pensar en todo lo que todavía podemos vivir. Las fotos que aún no nos hemos tomado, las películas que veremos, los lugares que conoceremos, las bromas que solo nosotros entenderemos y los recuerdos que todavía no existen. Quiero llenar contigo una colección de momentos sencillos que algún día nos hagan decir: ¿te acuerdas de aquel día? Y sonreír. Ojalá nos queden muchísimas historias por escribir, princesa."],
+13:["Me encantas así","Me encanta tu manera de hablar, tus gestos, tus ocurrencias y hasta esas pequeñas manías que te hacen tan tú. Me encanta cuando te emocionas contando algo y cuando te ríes sin poder parar. No quiero una versión perfecta de ti; quiero conocerte de verdad, con tus virtudes y tus defectos, y seguir descubriendo motivos para admirarte. Nunca olvides que no tienes que parecerte a nadie más. Para mí, tu forma de ser tiene algo que no encuentro en ninguna otra persona."],
+14:["Un beso guardado para ti","Esta cartita viene con un beso en la frente para cuidarte, uno en cada mejilla para hacerte sonreír y uno en los labios para recordarte cuánto me encantas. También viene con un abrazo apretadito y una promesa pequeñita: seguir buscando maneras de hacerte sentir querida. Si estuvieras aquí, probablemente no te dejaría ir tan rápido. Qué ganas de tenerte cerquita y decirte todo esto mirándote a los ojos."],
+15:["Quiero cuidarte bonito","Quiero demostrarte mi amor en las cosas pequeñas: escucharte cuando necesites desahogarte, celebrar tus logros como si fueran míos, preguntarte cómo estuvo tu día y recordar esos detalles que te hacen ilusión. Quiero aprender qué te hace sentir amada y nunca dejar de intentarlo. No quiero que mis palabras sean solamente bonitas; quiero que mis acciones te hagan sentir segura, valorada y acompañada. Porque quererte también significa cuidar con responsabilidad este corazón tan lindo que me permites conocer."],
+16:["Mi pensamiento bonito","Entre tantas cosas que pasan por mi cabeza durante el día, apareces tú. A veces recuerdo una conversación, una mirada o alguna tontería que dijiste y termino sonriendo solo. Me gusta que formes parte de mis pensamientos incluso cuando estamos haciendo cosas diferentes. Eres ese pensamiento bonito que llega sin avisar y me recuerda que tengo a alguien muy especial por quien sentir tanto cariño. Ojalá hoy la vida te abrace tan bonito como yo quisiera abrazarte."],
+17:["Mañana celebramos algo nuestro","Mañana es una fecha que guardo con muchísimo cariño. Quiero que sepas que no estoy contando los días por costumbre, sino porque cada uno de ellos me recuerda la suerte que tengo de compartir esta historia contigo. Gracias por cada momento que nos ha traído hasta aquí. Esta noche, antes de dormir, quiero que te quedes con una idea: eres una persona maravillosa y me hace inmensamente feliz poder llamarte mi novia. Mañana tengo una cartita todavía más especial para ti."],
+18:["Tres meses de tenerte en mi vida","Mi princesa hermosa, hoy cumplimos tres meses, y no sabes lo feliz que me hace poder celebrar esta fecha contigo. Puede que para algunas personas tres meses sean poquito tiempo, pero para mí han sido suficientes para llenar mi corazón de recuerdos, sonrisas y sentimientos que cada día se vuelven más grandes.\n\nQuiero darte las gracias por elegirme, por dejarme conocer tu mundo y por permitirme formar parte de tus días. Gracias por tus besos, tus abrazos, tus palabras, tus ocurrencias y hasta por esos detalles que quizá haces sin darte cuenta, pero que yo guardo como pequeños tesoros. Me encanta tu sonrisa, la forma en que me miras, tu voz y esa manera tan tuya de hacer que cualquier momento se vuelva especial.\n\nNo quiero prometerte una historia sin dificultades, porque sé que habrá días en los que no pensemos igual o en los que las cosas no salgan como esperamos. Pero sí quiero prometerte que voy a cuidar lo nuestro, que voy a escucharte, que voy a aprender de mis errores y que voy a intentar hacerte sentir amada incluso en los días más normales. Quiero ser alguien con quien puedas reír, hablar de tus sueños, compartir tus miedos y sentirte completamente tú.\n\nSi pudiera volver al día en que empezamos, volvería a elegir conocerte. Volvería a elegir cada conversación, cada salida, cada beso y cada instante que nos trajo hasta este tercer mes. Porque no se trata solamente de cuánto tiempo llevamos, sino de lo bonito que se siente compartirlo contigo. Y me ilusiona muchísimo pensar en todas las fechas que todavía nos esperan.\n\nFeliz tercer mes, mi amor. Ojalá hoy pudiera abrazarte tan fuerte que entendieras, sin que tuviera que decir una sola palabra, lo importante que eres para mí. Gracias por ser mi novia, mi niña preciosa y esa personita que hace mis días mucho más felices. Te quiero con todo mi corazón, princesa. Que esto siga creciendo, que nunca nos falten motivos para elegirnos y que nos queden muchísimos meses, años y recuerdos por celebrar.\n\nCon todo mi amor, hoy y en cada uno de nuestros días."],
+19:["Una cita y una aventura contigo","¡Llegó tu premio, princesa! Este vale es por una salida conmigo para ir a ver **AVENGERS: DOOMSDAY**. Sí, mi amor: quiero llevarte al cine, compartir las palomitas, emocionarnos con la película y disfrutar una cita más a tu lado.\n\nPero hay algo que quiero que sepas: mi parte favorita del plan no es solamente la película, eres tú. Me hace ilusión vivir estas experiencias contigo y seguir juntando recuerdos que sean nuestros. Así que arréglate bonita, lleva esa sonrisa que tanto me encanta y prepárate para nuestra aventura.\n\n**Tu premio:** una cita conmigo para ver Avengers: Doomsday. Yo pongo la invitación y tú haces que el día sea especial con estar ahí. Te quiero, mi princesa. ❤️"],
+20:["Mi recuerdo favorito será contigo","Después de nuestra cita, quería dejarte estas palabras: ojalá hayas disfrutado tanto como yo estar juntitos. Me encanta compartir planes contigo, pero lo que más me gusta es tenerte cerca. Quiero que cuando recuerdes este día, también recuerdes que hubo alguien feliz de tomarte de la mano, mirarte sonreír y pensar que no necesitaba estar en ningún otro lugar. Gracias por hacer que hasta una salida al cine se convierta en un recuerdo que quiero guardar."],
+21:["Eres mi niña bonita","Quisiera poder recordarte todos los días lo preciosa que eres, lo mucho que vales y lo feliz que me hace tenerte. No solamente por cómo te ves, sino por todo lo que eres. Me siento afortunado de conocer tus pensamientos, tus sueños y esas partes de ti que no todo el mundo tiene la oportunidad de ver. Ojalá nunca te falte amor, y ojalá yo pueda darte muchas razones para sentirte querida y apreciada."],
+22:["Quiero verte cumplir tus sueños","Deseo que la vida te regale oportunidades hermosas y que nunca te falte valentía para ir detrás de lo que quieres. Quiero verte crecer, cumplir tus metas y sentirte orgullosa de cada paso que des. Y mientras construyes tus sueños, me encantaría estar cerquita para aplaudirte, abrazarte cuando algo cueste y recordarte lo capaz y maravillosa que eres. Tu felicidad me importa muchísimo, mi amor."],
+23:["Mañana termina el calendario, no mi cariño","Ya casi se termina este pequeño recorrido de cartas, pero qué bonito sería que nunca se terminara la costumbre de recordarte cuánto te quiero. Ojalá hayas sentido en cada palabra un abrazo mío. No necesito una fecha especial para decirte que eres importante; cualquier día es bueno para agradecer que estés en mi vida. Mañana queda una última puertita, pero mi cariño por ti no cabe en un calendario."],
+24:["Mi regalo eres tú","Mi princesa, llegamos a la última puertita, y quería terminar diciéndote que el regalo más bonito de todo esto ha sido poder compartir mi cariño contigo. Ojalá cada carta te haya sacado una sonrisa y te haya recordado lo especial que eres para mí. Gracias por estos días, por estos meses y por cada pedacito de felicidad que hemos compartido.\n\nQuiero seguir llenando tu vida de detalles, besos inesperados, abrazos largos y momentos que nos hagan felices. No sé cuántas páginas nos quedan por escribir, pero sí sé que me encantaría que muchas de ellas fueran contigo.\n\nY si algún día dudas de cuánto te quiero, vuelve a estas palabras: entre millones de personas, mi corazón tiene una forma muy bonita de sonreír cuando se trata de ti. Feliz Navidad, mi amor. Siempre tuyo, con todo mi cariño. ❤️"]
+};
+const today=new Date();
+const isDecember2026=today.getFullYear()===2026 && today.getMonth()===11;
+document.querySelectorAll(".day").forEach(btn=>{
+ const day=Number(btn.dataset.day);
+ const unlocked=isDecember2026 && today.getDate()===day;
+ btn.disabled=!unlocked;
+ btn.querySelector(".lock").textContent=unlocked?"♡":"🔒";
+ btn.setAttribute("aria-label",`Día ${day}${unlocked?", abrir sorpresa":", bloqueado"}`);
+ if(unlocked) btn.addEventListener("click",()=>openLetter(day));
+});
+function openLetter(day){
+ const [title,body]=letters[day];
+ document.getElementById("letterDate").textContent=`DICIEMBRE · ${String(day).padStart(2,"0")} · 2026`;
+ document.getElementById("letterTitle").textContent=title;
+ const bodyEl=document.getElementById("letterBody");
+ bodyEl.innerHTML="";
+ body.split("\n\n").forEach(paragraph=>{
+  const p=document.createElement("p");
+  if(day===19){p.innerHTML=paragraph.replace("**AVENGERS: DOOMSDAY**","<strong>AVENGERS: DOOMSDAY</strong>").replace("**Premio:**","<strong>Premio:</strong>");}
+  else p.textContent=paragraph;
+  bodyEl.appendChild(p);
+ });
+ document.getElementById("overlay").classList.add("show");
+}
+document.getElementById("close").addEventListener("click",()=>document.getElementById("overlay").classList.remove("show"));
+document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")e.currentTarget.classList.remove("show")});
+</script>
+</body>
+</html>
